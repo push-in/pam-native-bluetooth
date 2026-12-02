@@ -14,7 +14,7 @@ Discover peripherals, connect to GATT services, exchange characteristics and rec
 [![CI](https://img.shields.io/github/actions/workflow/status/push-in/pam-native-bluetooth/ci.yml?branch=main&label=ci)](https://github.com/push-in/pam-native-bluetooth/actions/workflows/ci.yml)
 [![License](https://img.shields.io/github/license/push-in/pam-native-bluetooth?color=1f6feb)](LICENSE)
 
-[Install](#install) · [Quick example](#quick-example) · [Platforms](#platform-support) · [Permissions](#requirements) · [Docs](#docs) · [Issues](https://github.com/push-in/pam-native-bluetooth/issues)
+[Documentation](https://pamphp.com/packages/native-bluetooth/) · [Install](#install) · [Quick example](#quick-example) · [Platforms](#platform-support) · [Permissions](#requirements) · [Docs](#docs) · [Issues](https://github.com/push-in/pam-native-bluetooth/issues)
 
 </div>
 
@@ -28,7 +28,7 @@ pam composer require pushinbr/pam-native-bluetooth
 pam doctor --fix
 ```
 
-Composer updates the normal `composer.json` and `composer.lock`; `pam doctor --fix` refreshes the generated native integration when required. Use `pam packages` to list direct requirements and `pam composer remove pushinbr/pam-native-bluetooth` to uninstall. New to PAM? Create a project with `pam init my-app --template native` (see the [PAM Native overview](https://push-in.github.io/pam-docs/native/overview/)), then come back here.
+Composer updates the normal `composer.json` and `composer.lock`; `pam doctor --fix` refreshes the generated native integration when required. Use `pam packages` to list direct requirements and `pam composer remove pushinbr/pam-native-bluetooth` to uninstall. New to PAM? Create a project with `pam init my-app --template native` (see the [PAM Native overview](https://pamphp.com/native/overview/)), then come back here.
 
 <a id="quick-example"></a>
 ## <picture><img src=".github/assets/icons/code.svg" width="22" height="22" alt=""></picture> Quick example
@@ -119,9 +119,9 @@ Platform SDKs, credentials, entitlements, physical hardware and store configurat
 <a id="docs"></a>
 ## <picture><img src=".github/assets/icons/book.svg" width="22" height="22" alt=""></picture> Docs
 
-- [PAM Native overview](https://push-in.github.io/pam-docs/native/overview/)
-- [PAM introduction](https://push-in.github.io/pam-docs/introduction/)
-- [Plugin and native capability model](https://push-in.github.io/pam-docs/native/plugins/)
+- [PAM Native overview](https://pamphp.com/native/overview/)
+- [PAM introduction](https://pamphp.com/introduction/)
+- [Plugin and native capability model](https://pamphp.com/native/plugins/)
 - [Changelog](CHANGELOG.md)
 - [Report an issue](https://github.com/push-in/pam-native-bluetooth/issues)
 
@@ -139,6 +139,6 @@ PAM runs PHP natively on servers, desktops and phones. This repository is one pi
 | --- | --- | --- | --- |
 | the runtime and CLI | native desktop apps in PHP | native Android and iOS apps in PHP | every official package and plugin |
 
-<sub>Docs: [push-in.github.io/pam-docs](https://push-in.github.io/pam-docs/introduction/) · [Issues](https://github.com/push-in/pam-native-bluetooth/issues)</sub>
+<sub>Docs: [pamphp.com](https://pamphp.com/introduction/) · [Issues](https://github.com/push-in/pam-native-bluetooth/issues)</sub>
 
 <p align="center"><sub><a href="LICENSE">Apache License 2.0</a> · Made in Brazil by Pushin</sub></p>
