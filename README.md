@@ -67,10 +67,14 @@ Device identifiers are opaque and must not be treated as MAC addresses. The nati
 
 | Platform | Declared by the plugin |
 | --- | --- |
-| Android | `android.permission.BLUETOOTH_SCAN`, `android.permission.BLUETOOTH_CONNECT`, `android.permission.ACCESS_FINE_LOCATION`; the AAR manifest adds `BLUETOOTH` and `BLUETOOTH_ADMIN` (max SDK 30) |
+| Android | `android.permission.BLUETOOTH_SCAN` (`neverForLocation`), `android.permission.BLUETOOTH_CONNECT`; through Android 11 (max SDK 30), `BLUETOOTH`, `BLUETOOTH_ADMIN` and `ACCESS_FINE_LOCATION` |
 | iOS | `NSBluetoothAlwaysUsageDescription` ("Allow this app to connect to nearby Bluetooth devices.") |
 
-Android 12+ requires runtime grants for Nearby Devices. Android 11 and earlier may require location permission for discovery. iOS displays the Bluetooth purpose string supplied by this plugin.
+Android 12+ requires the Nearby Devices runtime grant (`BLUETOOTH_SCAN`, `BLUETOOTH_CONNECT`) and no location: the plugin declares that scans never derive location (`neverForLocation`), so the system delivers scan results without a location grant. Android 11 and earlier only deliver scan results to an app holding `ACCESS_FINE_LOCATION` with location turned on, so the plugin requests it there and nowhere else. iOS displays the Bluetooth purpose string supplied by this plugin.
+
+**Google Play location declaration.** From 2027-01-27 Google Play asks every app that requests `ACCESS_FINE_LOCATION` for a declaration in the Play Console. The plugin's `ACCESS_FINE_LOCATION` carries `maxSdkVersion="30"`: Android 12 and later never request it, and the plugin never uses it to locate the user, only to receive scan results on Android 11 and earlier.
+
+**Known limitation (Android 12+).** Android merges the plugin's `maxSdkVersion="30"` into the application's own `ACCESS_FINE_LOCATION`, and the `neverForLocation` flag into its `BLUETOOTH_SCAN`. Until PAM Native lets the application's declaration win, an app that installs this plugin cannot hold precise location on Android 12+, even with `ACCESS_FINE_LOCATION` in `android.permissions` (this also affects `pushinbr/pam-native-location`), and it cannot derive location from scan results.
 
 <a id="what-you-can-build"></a>
 ## <picture><img src=".github/assets/icons/sparkle.svg" width="22" height="22" alt=""></picture> What you can build
@@ -111,7 +115,7 @@ Platform SDKs, credentials, entitlements, physical hardware and store configurat
 <a id="troubleshooting"></a>
 ## <picture><img src=".github/assets/icons/bug.svg" width="22" height="22" alt=""></picture> Troubleshooting
 
-- **No devices found:** verify runtime permission, Bluetooth state and advertised service UUIDs.
+- **No devices found:** verify the Nearby Devices grant (Android 12+) or the location grant and location switch (Android 11 and earlier), Bluetooth state and advertised service UUIDs. On Android 12+, scans with versions before 0.3.0 return no results; upgrade.
 - **Connection drops:** handle disconnect events and use bounded backoff.
 - **Missing notifications:** subscribe only after service discovery completes.
 - **Native integration is stale:** run `pam doctor --fix`, rebuild the native host, and inspect the first reported diagnostic.
