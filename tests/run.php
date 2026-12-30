@@ -58,6 +58,30 @@ $check(
 $check('BLUETOOTH_CONNECT has no ceiling', isset($declared['android.permission.BLUETOOTH_CONNECT'])
     && !$declared['android.permission.BLUETOOTH_CONNECT']->hasAttributeNS($android, 'maxSdkVersion'));
 
+// A failed state() completes once with Unknown: the failure is the platform's
+// message, not a wire map. App::onError() (PAM Native 1.7+) sees what a callback
+// throws; the render after a dispatch fails here only because no app is booted.
+$errors = [];
+if (method_exists(Pam\Native\App::class, 'onError')) {
+    Pam\Native\App::onError(static function (mixed $error) use (&$errors): void {
+        if (!$error instanceof LogicException || $error->getMessage() !== 'Pam Native has not been booted.') {
+            $errors[] = $error;
+        }
+    });
+}
+foreach ([
+    [Pam\Native\ModuleResultStatus::Failure, 'Bluetooth is not available.', [BluetoothState::Unknown]],
+    [Pam\Native\ModuleResultStatus::Success, Pam\Native\Internal\Wire::map(['state' => BluetoothState::PoweredOn->value]), [BluetoothState::PoweredOn]],
+] as [$status, $payload, $expected]) {
+    $answers = [];
+    $request = (new Pam\Native\Bluetooth\Bluetooth())->state(static function (BluetoothState $state) use (&$answers): void {
+        $answers[] = $state;
+    });
+    Pam\Native\Internal\Runtime::dispatchModuleResult($request, $status->value, $payload);
+    $check("state() on {$status->name} completes once with {$expected[0]->name}", $answers === $expected);
+}
+$check('a failed state() does not reach App::onError()', $errors === []);
+
 if ($failures === 0) {
     echo "PASS bluetooth contracts validate\n";
 }
