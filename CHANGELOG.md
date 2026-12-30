@@ -1,5 +1,22 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- Any 128-bit service or characteristic UUID is accepted. Only UUIDs with an RFC 4122 version (1-5) and variant were,
+  so vendor UUIDs such as the Nordic UART Service (`6E400001-B5A3-F393-E0A9-E50E24DCCA9E`) threw
+  `Invalid Bluetooth UUID.` and could not be scanned, read, written or subscribed to.
+
+### Changed
+
+- `BluetoothEvent::$service` and `$characteristic` are always 128-bit and lower case. iOS reported short UUIDs in upper
+  case (`180D`) and Android full ones in lower case, so the same characteristic compared differently per platform.
+  Code that compared them with `'180D'` or `'180d'` must compare with `'0000180d-0000-1000-8000-00805f9b34fb'` or
+  `Bluetooth::canonicalUuid('180d')`.
+- `BluetoothEvent` gains `?int $rssi`, the signal strength both platforms already sent with `DeviceFound`.
+- README: `deviceId` is the device's Bluetooth address on Android, not an opaque identifier.
+
 ## 0.3.0 - 2026-12-09
 
 ### Fixed
