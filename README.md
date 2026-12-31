@@ -51,7 +51,9 @@ $bluetooth->poll(function (array $events) use ($bluetooth) {
 });
 ```
 
-Device identifiers are opaque and must not be treated as MAC addresses. The native queue holds at most 256 events and drops the oldest event under sustained backpressure: poll regularly, and perform protocol framing, authentication, retry policy and firmware-specific validation at the application layer.
+Service and characteristic UUIDs can be 16-bit (`180d`), 32-bit or any 128-bit value (`6E400001-B5A3-F393-E0A9-E50E24DCCA9E`, Nordic UART), in either case. In polled events, `service` and `characteristic` are always 128-bit and lower case, with short UUIDs expanded with the Bluetooth base UUID (`0000180d-0000-1000-8000-00805f9b34fb`), so the same value compares equal on Android and iOS; `Bluetooth::canonicalUuid()` gives the same form for your own constants. A `DeviceFound` event carries the signal strength in `rssi` (dBm).
+
+Device identifiers are platform-specific: on Android, `deviceId` is the Bluetooth address (MAC) of the device; on iOS, it is a UUID that Core Bluetooth assigns to the peripheral on that iPhone or iPad. Pass it back as is, and do not store it as a stable identity across platforms or reinstalls. The native queue holds at most 256 events and drops the oldest event under sustained backpressure: poll regularly, and perform protocol framing, authentication, retry policy and firmware-specific validation at the application layer.
 
 <a id="platform-support"></a>
 ## <picture><img src=".github/assets/icons/grid.svg" width="22" height="22" alt=""></picture> Platform support
@@ -95,7 +97,7 @@ Android 12+ requires the Nearby Devices runtime grant (`BLUETOOTH_SCAN`, `BLUETO
 | API | Responsibility |
 | --- | --- |
 | `Bluetooth` | Scan, connect, discover, read, write, subscribe and poll. |
-| `BluetoothEvent` | Normalized event payload with opaque device identifiers. |
+| `BluetoothEvent` | Normalized event payload: 128-bit lower-case UUIDs, the platform's device identifier and the scan RSSI. |
 | `BluetoothEventKind` | Typed device, connection, value and failure events. |
 | `BluetoothState` | Typed adapter and connection state. |
 
