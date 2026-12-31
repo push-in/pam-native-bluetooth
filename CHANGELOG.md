@@ -7,6 +7,9 @@
 - Any 128-bit service or characteristic UUID is accepted. Only UUIDs with an RFC 4122 version (1-5) and variant were,
   so vendor UUIDs such as the Nordic UART Service (`6E400001-B5A3-F393-E0A9-E50E24DCCA9E`) threw
   `Invalid Bluetooth UUID.` and could not be scanned, read, written or subscribed to.
+- `state()` completes when the platform call fails. The PHP side used to decode the failure
+  message as a wire map, so the callback never ran and the app got a "Wire payload is
+  truncated." error instead. A failure now completes with `Unknown`.
 
 ### Changed
 
