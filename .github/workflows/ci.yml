@@ -129,8 +129,7 @@ jobs:
           sudo udevadm trigger --name-match=kvm
       # BluetoothManifestInstrumentedTest: on Android 12+ the merged manifest's
       # BLUETOOTH_SCAN carries neverForLocation (without it the Bluetooth stack
-      # drops every scan result) and ACCESS_FINE_LOCATION is not requested
-      # (push-in/pam-team#365).
+      # drops every scan result) and ACCESS_FINE_LOCATION is not requested.
       - name: Run the instrumented tests
         uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
         with:
